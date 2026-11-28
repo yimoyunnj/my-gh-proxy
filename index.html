@@ -3,28 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub 文件加速</title>
+  <title>GitHub 文件加速服务</title>
   <style>
-    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f5f5f5; }
-    .box { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 90%; max-width: 500px; text-align: center; }
-    input { width: 100%; padding: 10px; margin: 15px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-    button { padding: 10px 20px; background: #2ea44f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
-    button:hover { background: #2c974b; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f8fa;
+      color: #24292f;
+      line-height: 1.6;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem 2.5rem;
+      border-radius: 8px;
+      border: 1px solid #d0d7de;
+      box-shadow: 0 3px 12px rgba(140, 149, 159, 0.15);
+      width: 90%;
+      max-width: 580px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-top: 0;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #d0d7de;
+    }
+    p {
+      margin: 1rem 0;
+      color: #57606a;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+      color: #57606a;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    pre {
+      background: #f6f8fa;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #d0d7de;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      color: #24292f;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>GitHub 加速下载</h2>
-    <input type="text" id="url" placeholder="粘贴 GitHub 文件或 Release 链接..." />
-    <button onclick="download()">下载</button>
+  <div class="card">
+    <h1>GitHub 文件加速代理</h1>
+    <p>本服务用于加速 GitHub 公开仓库的 Release 附件、源码压缩包（Archive）以及 Raw 原始文件下载。</p>
+
+    <h2>使用方法</h2>
+    <p>在原始 GitHub 文件链接前加上本站域名即可直接使用：</p>
+    <pre id="example-box"></pre>
+
+    <h2>支持范围与限制</h2>
+    <ul>
+      <li>支持 <code>github.com</code> 文件下载与 <code>raw.githubusercontent.com</code> 资源。</li>
+      <li>支持终端命令行工具（如 <code>git clone</code>、<code>wget</code>、<code>curl</code>）直接调用。</li>
+      <li>不支持私有仓库认证请求，请勿用于高频批量爬虫。</li>
+    </ul>
   </div>
+
   <script>
-    function download() {
-      const input = document.getElementById('url').value.trim();
-      if (!input) return;
-      // 拼接当前访问的 Worker 域名与目标 GitHub 链接
-      window.open(window.location.origin + '/' + input, '_blank');
-    }
+    // 自动获取当前访问域名并生成使用示例
+    const origin = window.location.origin;
+    document.getElementById('example-box').textContent =
+      `# 浏览器或 curl 下载示例：\n${origin}/https://github.com/用户名/仓库名/releases/download/v1.0/app.zip\n\n# Git 克隆加速示例：\ngit clone ${origin}/https://github.com/用户名/仓库名.git`;
   </script>
 </body>
 </html>
