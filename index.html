@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 文件加速</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f5f5f5; }
+    .box { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 90%; max-width: 500px; text-align: center; }
+    input { width: 100%; padding: 10px; margin: 15px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 10px 20px; background: #2ea44f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #2c974b; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>GitHub 加速下载</h2>
+    <input type="text" id="url" placeholder="粘贴 GitHub 文件或 Release 链接..." />
+    <button onclick="download()">下载</button>
+  </div>
+  <script>
+    function download() {
+      const input = document.getElementById('url').value.trim();
+      if (!input) return;
+      // 拼接当前访问的 Worker 域名与目标 GitHub 链接
+      window.open(window.location.origin + '/' + input, '_blank');
+    }
+  </script>
+</body>
+</html>
